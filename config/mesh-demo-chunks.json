@@ -1,0 +1,171 @@
+{
+  "name": "mesh 维度冒烟 · 小块（8m 进深）+ 走进走出看装卸",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "gaussianSplatting": {
+    "gaussianComponentType": "spark",
+    "chunks": {
+      "chunkedUrl": "/config/region-replace-mixed/region-replace-config.chunked_collision_chinese.local.json"
+    },
+    "gaussianSplats3DOption": {
+      "sharedMemoryForWorkers": false,
+      "sphericalHarmonicsDegree": 0,
+      "ignoreDevicePixelRatio": true,
+      "enableSIMDInSort": true,
+      "integerBasedSort": true,
+      "splatSortDistanceMapPrecision": 32,
+      "halfPrecisionCovariancesOnGPU": true,
+      "dynamicScene": true,
+      "renderMode": 0,
+      "antialiased": false
+    },
+    "transform": {
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 180],
+      "scale": [1, 1, 1]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "/config/chunk-module/chunked-collision-manifest-chinese.json"
+    }
+  },
+  "mesh": {
+    "chunks": {
+      "baseUrl": "/models/",
+      "modules": [
+        {
+          "id": "m_neg3",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [3.5, 1.5, -2], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "castShadow": true,
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, -30], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "m_neg2",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [-3.5, 1.5, -2], "rotation": [0, 180, 0], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, -20], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "m_neg1",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [3.5, 1.5, -2], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, -10], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "m_zero",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [3.5, 1.5, -2], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "m_pos1",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [-3.5, 1.5, -2], "rotation": [0, 180, 0], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, 10], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "m_pos2",
+          "url": [{ "url": "rubberduck.glb", "transform": { "position": [3.5, 1.5, -2], "scale": [4, 4, 4] } }],
+          "transformMode": "shape",
+          "receiveShadow": true,
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 12,
+            "depth": 8,
+            "transform": { "position": [-8.06, 0, 20], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        }
+      ],
+      "loadConfig": { "keepFootChunk": true, "unloadDelay": 400 }
+    }
+  },
+  "lighting": {
+    "timeOfDay": {
+      "initialTime": "10:00",
+      "autoPlay": false,
+      "speed": 3600,
+      "applyThrottleHour": 0,
+      "maxCachedPhases": 2,
+      "hdriEnable": false,
+      "envMapMode": "renderEnvMap",
+      "hdriTransitionMode": "intensity"
+    },
+    "shadow": {
+      "color": "#000000",
+      "opacity": 0.5,
+      "followDirectional": {
+        "enabled": true,
+        "name": "__mesh_demo_shadow",
+        "color": 16777215,
+        "intensity": 1.2,
+        "offset": [6, 6, 6],
+        "targetOffset": [0, 0.8, 0],
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -12,
+            "right": 12,
+            "top": 12,
+            "bottom": -12,
+            "near": 0.5,
+            "far": 60
+          },
+          "bias": -0.0005,
+          "normalBias": 0
+        }
+      }
+    }
+  },
+  "initial": {
+    "player": {
+      "position": { "x": -8.06, "y": 1.14, "z": 0 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "characterId": "kachujin"
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  }
+}

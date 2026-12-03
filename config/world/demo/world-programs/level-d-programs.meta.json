@@ -1,0 +1,88 @@
+{
+  "name": "world-demo 整块关卡 D（纯碰撞 + 寻路，不写 programs）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [20, 1, 20],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  },
+  "collision": {
+    "url": "../world-demo/single.glb",
+    "transform": {
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    }
+  },
+  "navMesh": {
+    "chunks": {
+      "baseUrl": "/config/world/demo/world-navmesh/single/",
+      "loadConfig": {
+        "keepFootChunk": true,
+        "unloadDelay": 500
+      },
+      "modules": [
+        {
+          "id": "0_0",
+          "url": "0_0.bin",
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 200,
+            "depth": 20,
+            "transform": { "position": [10, 0, 10], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "1_0",
+          "url": "1_0.bin",
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 200,
+            "depth": 20,
+            "transform": { "position": [30, 0, 10], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "0_1",
+          "url": "0_1.bin",
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 200,
+            "depth": 20,
+            "transform": { "position": [10, 0, 30], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        },
+        {
+          "id": "1_1",
+          "url": "1_1.bin",
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 200,
+            "depth": 20,
+            "transform": { "position": [30, 0, 30], "rotation": [0, 0, 0], "scale": [1, 1, 1] }
+          }
+        }
+      ]
+    }
+  }
+}

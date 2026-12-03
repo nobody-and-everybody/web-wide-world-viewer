@@ -1,0 +1,74 @@
+{
+  "name": "world-demo 分块关卡 B（纯碰撞 + 寻路 + 分块玩法 backpack / quest）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [20, 1, 20],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  },
+  "programs": {
+    "chunks": {
+      "baseUrl": "/programs/",
+      "loadConfig": {
+        "keepFootChunk": true,
+        "unloadDelay": 500
+      },
+      "modules": [
+        {
+          "id": "program_plaza",
+          "shape": {
+            "type": "box",
+            "width": 20,
+            "height": 40,
+            "depth": 20,
+            "transform": {
+              "position": [20, 0, 20],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          },
+          "programs": {
+            "backpack": {
+              "trust": "thirdparty",
+              "mainJS": "backpack.umd.js",
+              "exposedApi": ["open", "add", "list", "has", "markQuestItems"],
+              "acl": ["official", "quest"]
+            },
+            "quest": {
+              "trust": "thirdparty",
+              "mainJS": "quest.umd.js",
+              "exposedApi": ["getQuests", "completeQuest", "getQuestStatus", "navigate", "onItemCollected"],
+              "acl": ["official", "backpack"]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "navMesh": {
+    "chunks": {
+      "chunkedUrl": "../navmesh-manifest-chunked.json"
+    }
+  }
+}

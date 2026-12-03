@@ -28,12 +28,12 @@
   },
   "collision": {
     "chunks": {
-      "chunkedUrl": "/config/chunked-collision-manifest-chinese.json"
+      "chunkedUrl": "/config/chunk-module/chunked-collision-manifest-chinese.json"
     }
   },
   "programs": {
     "chunks": {
-      "chunkedUrl": "./program-chunked-manifest-chinese.json"
+      "chunkedUrl": "./chunk-module/program-chunked-manifest-chinese.json"
     }
   },
   "npcs": {

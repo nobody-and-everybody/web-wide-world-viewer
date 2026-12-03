@@ -1,0 +1,104 @@
+{
+  "name": "world-terrain D：老式整块（复制 C，位置 Z 再前移 8850cm 抵消 D 关卡比 C 高出的 88.5m → 与 C 完全重合）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [
+          122.8,
+          1,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "collision": {
+    "url": "../world-demo/single.glb",
+    "transform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "terrain": {
+    "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/proj_Slums/v3_collision/heightmaps/heightmap.r16",
+    "transform": {
+      "position": [
+        -10710,
+        -20955,
+        100
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        30,
+        30,
+        100
+      ]
+    },
+    "resolution": {
+      "totalVertices": [
+        714,
+        807
+      ],
+      "componentVertices": [
+        32,
+        32
+      ],
+      "componentSections": [
+        1,
+        1
+      ]
+    }
+  }
+}

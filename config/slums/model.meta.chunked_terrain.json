@@ -35,7 +35,7 @@
   },
   "terrain": {
     "chunks": {
-      "chunkedUrl": "./terrain-chunked-manifest-tiled.json"
+      "chunkedUrl": "/config/chunk-module/terrain-chunked-manifest-tiled.json"
     }
   },
   "lighting": {

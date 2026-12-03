@@ -1,0 +1,136 @@
+{
+  "type": "world",
+  "name": "world-real 真实场景纯碰撞世界（acg_street + oreo 贴边 + garden 与 acg 重叠 5 米）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "initial": {
+    "level": "acg",
+    "player": {
+      "transform": {
+        "position": [-44.5, 0.44, 39.09],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 0.5
+    },
+    "directional": [
+      {
+        "name": "__sun_key",
+        "color": "#fff4e0",
+        "intensity": 2,
+        "direction": { "x": -0.7, "y": 1, "z": 0.55 },
+        "distance": 60,
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -60,
+            "right": 60,
+            "top": 60,
+            "bottom": -60,
+            "near": 0.5,
+            "far": 200
+          },
+          "bias": -0.0005,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "name": "__sun_fill",
+        "color": "#cfd8ff",
+        "intensity": 0.5,
+        "direction": { "x": 0.8, "y": 0.6, "z": -0.6 },
+        "distance": 45
+      }
+    ]
+  },
+  "level": {
+    "chunks": {
+      "loadConfig": {
+        "unloadDelay": 10000
+      },
+      "overlap": {
+        "policy": "lockUntilExit",
+        "overlapType": "exclusive",
+        "preemptDelayMs": 300
+      },
+      "modules": [
+        {
+          "id": "acg",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/acg_street/700k/acg_v4.json",
+          "levelTransform": { "position": [-2.97, -8.33, -1.21] },
+          "shape": {
+            "type": "box",
+            "width": 97.62,
+            "height": 23.86,
+            "depth": 81.52,
+            "transform": {
+              "position": [2.97, 8.33, 1.21],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "oreo",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/projectG_Oreo/oreo_v2.json",
+          "levelTransform": { "position": [-3.505, -9.345, -0.38] },
+          "shape": {
+            "type": "box",
+            "width": 70.05,
+            "height": 31.47,
+            "depth": 75.28,
+            "transform": {
+              "position": [-79.06, 2.5, 79.65],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "sanyapo",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/proj_sanyapo_v3/model.meta.region_replace_spark_collision-chunk_nosky.json",
+          "levelTransform": { "position": [1887.92, -59.98, 1075.74] },
+          "shape": {
+            "type": "box",
+            "width": 972.8,
+            "height": 87.8,
+            "depth": 504.06,
+            "transform": {
+              "position": [-532.25, 32.78, -210.06],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "garden",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/proj_chinese_garden/model.meta.region_replace_spark_npc.json",
+          "levelTransform": { "position": [15, -4.89, -17] },
+          "shape": {
+            "type": "box",
+            "width": 94,
+            "height": 27.95,
+            "depth": 95,
+            "transform": {
+              "position": [2.97, 3, 84.48],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

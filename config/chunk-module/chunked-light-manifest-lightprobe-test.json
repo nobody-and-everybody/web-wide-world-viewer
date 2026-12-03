@@ -1,0 +1,161 @@
+{
+  "baseUrl": "/config/",
+  "loadConfig": {
+    "keepFootChunk": true,
+    "unloadDelay": 500
+  },
+  "modules": [
+    {
+      "id": "lp_global",
+      "global": true,
+      "ambient": {
+        "color": "#ffffff",
+        "intensity": 0.5
+      },
+      "sky": {
+        "elevation": 30,
+        "azimuth": 180,
+        "sunIntensity": 1,
+        "sunLightVisible": true
+      },
+      "shadow": {
+        "enabled": true,
+        "type": "PCFSoft"
+      }
+    },
+    {
+      "id": "lp_163_83",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lightProbeVolume": {
+        "grid": {
+          "xzSpacing": 12,
+          "yLayers": 2,
+          "ySpacing": 4,
+          "yRange": [
+            35,
+            39
+          ]
+        },
+        "dataUrl": "lightprobe/lp_163_83.lpv"
+      }
+    },
+    {
+      "id": "lp_164_83",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lightProbeVolume": {
+        "grid": {
+          "xzSpacing": 12,
+          "yLayers": 2,
+          "ySpacing": 4,
+          "yRange": [
+            35,
+            39
+          ]
+        },
+        "dataUrl": "lightprobe/lp_164_83.lpv"
+      }
+    },
+    {
+      "id": "lp_163_82",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lightProbeVolume": {
+        "dataUrl": "lightprobe/lp_163_82.lpv"
+      }
+    },
+    {
+      "id": "test",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2143.4,
+            0,
+            -1000.98
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "lightProbeVolume": {
+        "dataUrl": "lightprobe/test.lpv"
+      }
+    }
+  ]
+}

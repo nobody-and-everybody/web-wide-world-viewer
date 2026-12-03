@@ -1,0 +1,60 @@
+{
+  "name": "world-terrain B：外链清单（复用 /config/chunk-module/terrain-chunked-manifest-tiled.json）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [
+          -91.6,
+          1,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "terrain": {
+    "chunks": {
+      "chunkedUrl": "/config/world/demo/world-terrain/terrain-grid-3x3.json"
+    }
+  }
+}

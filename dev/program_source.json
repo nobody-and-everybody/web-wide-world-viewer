@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "name": "本地开发源（模板 program + site 数据回显）",
+  "programs": {
+    "template-dev": {
+      "mainJS": "http://127.0.0.1:5199/dev/program.js"
+    },
+    "data-echo": {
+      "mainJS": "http://127.0.0.1:5199/dev/data-echo.js"
+    }
+  }
+}

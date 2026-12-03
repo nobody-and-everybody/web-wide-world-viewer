@@ -1,0 +1,59 @@
+{
+  "name": "world-demo 分块关卡（纯碰撞 + 寻路）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [
+          20,
+          1,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "./collision-manifest-chunked.json"
+    }
+  },
+  "navMesh": {
+    "chunks": {
+      "chunkedUrl": "./navmesh-manifest-chunked.json"
+    }
+  }
+}

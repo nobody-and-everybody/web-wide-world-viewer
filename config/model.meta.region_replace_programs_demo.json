@@ -134,23 +134,44 @@
     }
   },
   "programs": {
-    "official": {
-      "trust": "official",
-      "mainJS": "builtin://official",
-      "exposedApi": ["showToast", "showConfirm", "setDebugVisible"],
-      "acl": "*"
-    },
-    "backpack": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/backpack.umd.js",
-      "exposedApi": ["open", "add", "list", "has", "markQuestItems"],
-      "acl": ["official", "quest"]
-    },
-    "quest": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/quest.umd.js",
-      "exposedApi": ["getQuests", "completeQuest", "getQuestStatus", "navigate", "onItemCollected"],
-      "acl": ["official", "backpack"]
+    "chunks": {
+      "modules": [
+        {
+          "id": "__global__",
+          "global": true,
+          "shape": {
+            "type": "box",
+            "width": 1,
+            "height": 1,
+            "depth": 1,
+            "transform": {
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          },
+          "programs": {
+            "official": {
+              "trust": "official",
+              "mainJS": "builtin://official",
+              "exposedApi": ["showToast", "showConfirm", "setDebugVisible"],
+              "acl": "*"
+            },
+            "backpack": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/backpack.umd.js",
+              "exposedApi": ["open", "add", "list", "has", "markQuestItems"],
+              "acl": ["official", "quest"]
+            },
+            "quest": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/quest.umd.js",
+              "exposedApi": ["getQuests", "completeQuest", "getQuestStatus", "navigate", "onItemCollected"],
+              "acl": ["official", "backpack"]
+            }
+          }
+        }
+      ]
     }
   },
   "npcs": {

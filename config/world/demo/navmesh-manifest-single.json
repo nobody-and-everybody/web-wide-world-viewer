@@ -1,0 +1,118 @@
+{
+  "_comment": "由 scripts/split-navmesh-tiled.mjs 生成：源 glb navmesh-single.glb 整图按 20m 格子一次性烘焙（cell=0.2m，border=3 体素），每格单独导出。格子网格与清单块网格重合，相邻格子边界严丝合缝；清单级 offset / searchBox 未写 = 用默认值（[0,0,0] / [2,4,2]），需要补偿时在本文件顶层加。",
+  "baseUrl": "/config/world/demo/world-navmesh/single/",
+  "loadConfig": {
+    "keepFootChunk": true,
+    "unloadDelay": 500
+  },
+  "modules": [
+    {
+      "id": "0_0",
+      "url": "0_0.bin",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 200,
+        "depth": 20,
+        "transform": {
+          "position": [
+            10,
+            0,
+            10
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "1_0",
+      "url": "1_0.bin",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 200,
+        "depth": 20,
+        "transform": {
+          "position": [
+            30,
+            0,
+            10
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "0_1",
+      "url": "0_1.bin",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 200,
+        "depth": 20,
+        "transform": {
+          "position": [
+            10,
+            0,
+            30
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "1_1",
+      "url": "1_1.bin",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 200,
+        "depth": 20,
+        "transform": {
+          "position": [
+            30,
+            0,
+            30
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

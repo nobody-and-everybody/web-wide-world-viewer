@@ -1,0 +1,139 @@
+{
+  "type": "world",
+  "name": "world-real-all 双来源全维度验证（线上老写法 + 本地分块写法，7 维度全覆盖）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "initial": {
+    "level": "sanyapo_full",
+    "player": {
+      "transform": {
+        "position": [168.80, -5.95, -10.27],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 0.5
+    },
+    "directional": [
+      {
+        "name": "__sun_key",
+        "color": "#fff4e0",
+        "intensity": 2,
+        "direction": { "x": -0.7, "y": 1, "z": 0.55 },
+        "distance": 60,
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -60,
+            "right": 60,
+            "top": 60,
+            "bottom": -60,
+            "near": 0.5,
+            "far": 200
+          },
+          "bias": -0.0005,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "name": "__sun_fill",
+        "color": "#cfd8ff",
+        "intensity": 0.5,
+        "direction": { "x": 0.8, "y": 0.6, "z": -0.6 },
+        "distance": 45
+      }
+    ]
+  },
+  "level": {
+    "chunks": {
+      "loadConfig": {
+        "unloadDelay": 10000
+      },
+      "modules": [
+        {
+          "id": "sanyapo_full",
+          "url": "../../model.meta.sanyapo_full.json",
+          "levelTransform": {
+            "position": [2205.21, -30, 1007.33]
+          },
+          "shape": {
+            "type": "box",
+            "width": 350,
+            "height": 200,
+            "depth": 400,
+            "transform": {
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "slums",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/proj_Slums/ksplat_v2/model.meta_700k_tile_v2.json",
+          "levelTransform": {
+            "position": [9.05, -21, 5.65]
+          },
+          "shape": {
+            "type": "box",
+            "width": 214.2,
+            "height": 40,
+            "depth": 242.1,
+            "transform": {
+              "position": [282.1, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "acg",
+          "url": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/models/showcase/acg_street/700k/acg_v4.json",
+          "levelTransform": {
+            "position": [-2.97, -8.33, -1.21]
+          },
+          "shape": {
+            "type": "box",
+            "width": 97.62,
+            "height": 23.86,
+            "depth": 81.52,
+            "transform": {
+              "position": [510.01, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "chinese_full",
+          "url": "../../model.meta.chinese_full.json",
+          "levelTransform": {
+            "position": [24, -10, -9]
+          },
+          "shape": {
+            "type": "box",
+            "width": 72,
+            "height": 22,
+            "depth": 66,
+            "transform": {
+              "position": [425.2, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

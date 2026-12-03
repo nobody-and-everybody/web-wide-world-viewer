@@ -1,0 +1,169 @@
+{
+  "type": "world",
+  "name": "world-demo 光照接入大世界（叠加型两关卡：A 内联分块 / B 整块写法）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "initial": {
+    "level": "A",
+    "player": {
+      "transform": {
+        "position": [
+          10,
+          1,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 0.35
+    },
+    "directional": [
+      {
+        "name": "__world_sun",
+        "color": "#fff4e0",
+        "intensity": 1.6,
+        "direction": {
+          "x": -0.7,
+          "y": 1,
+          "z": 0.55
+        },
+        "distance": 60,
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -60,
+            "right": 60,
+            "top": 60,
+            "bottom": -60,
+            "near": 0.5,
+            "far": 200
+          },
+          "bias": -0.0005,
+          "normalBias": 0.02
+        }
+      }
+    ],
+    "shadow": {
+      "enabled": true,
+      "type": "PCFSoft",
+      "autoUpdate": true,
+      "opacity": 0.4
+    }
+  },
+  "level": {
+    "chunks": {
+      "loadConfig": {
+        "unloadDelay": 1000
+      },
+      "overlap": {
+        "policy": "preemptOnEnter",
+        "overlapType": "additive",
+        "preemptDelayMs": 300
+      },
+      "modules": [
+        {
+          "id": "A",
+          "url": "./world-lighting/level-a-inline.meta.json",
+          "overlapType": "additive",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 34,
+            "transform": {
+              "position": [
+                20,
+                0,
+                20
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "url": "./world-lighting/level-b-legacy.meta.json",
+          "overlapType": "additive",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 34,
+            "transform": {
+              "position": [
+                50,
+                0,
+                20
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

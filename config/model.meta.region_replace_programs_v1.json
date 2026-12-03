@@ -135,141 +135,162 @@
     }
   },
   "programs": {
-    "minimap": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/minimap.umd.js",
-      "exposedApi": [
-        "open"
-      ],
-      "acl": [
-        "official"
-      ]
-    },
-    "hunt-hide": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/hunt-hide.umd.js",
-      "exposedApi": [
-        "getBackpack",
-        "getPlaced",
-        "pickUp",
-        "placeItem"
-      ],
-      "acl": "*",
-      "config": {
-        "startPoint": [
-          [
-            -20.769,
-            1.063,
-            3.117
-          ],
-          [
-            -31.64,
-            1.028,
-            -12.523
-          ],
-          [
-            1.989,
-            2.832,
-            24.168
-          ]
-        ],
-        "yOffset": 0.3,
-        "navMesh": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/0692772bc82ed695e236716c971dd3b2/ea602302_b14P6GFZJxP_B6QWgd8K-oYdZTg8IUIX.bin",
-        "reachableCheck": 1,
-        "range": 0.85,
-        "floatHeight": 0.7
-      }
-    },
-    "character": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/character.umd.js",
-      "exposedApi": [
-        "openCharacterPanel",
-        "closeCharacterPanel",
-        "isOpen"
-      ],
-      "acl": "*"
-    },
-    "coin": {
-      "trust": "thirdparty",
-      "mainJS": "/programs/coin.umd.js",
-      "exposedApi": [
-        "getCoinCount",
-        "getCoinPositions"
-      ],
-      "acl": "*",
-      "config": {
-        "imageUrl": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/ab120e6b361b3ca4ebcb33f525df9b22/05334fca_n3TupmERNXYaDApkc4vfH5sgkLB-ryut.png",
-        "modelUrl": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/ab120e6b361b3ca4ebcb33f525df9b22/05334fca_J6UkPmy-EEjAtp3nJaP3csCOhsBYCfrJ.glb",
-        "navMesh": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/0692772bc82ed695e236716c971dd3b2/ea602302_b14P6GFZJxP_B6QWgd8K-oYdZTg8IUIX.bin",
-        "height": 20,
-        "trails": [
-          {
-            "name": "左侧桥",
-            "path": [
-              [
-                0.578,
-                6.333
-              ],
-              [
-                0.509,
-                17.328
-              ]
-            ],
-            "spacing": 0.3
+    "chunks": {
+      "modules": [
+        {
+          "id": "__global__",
+          "global": true,
+          "shape": {
+            "type": "box",
+            "width": 1,
+            "height": 1,
+            "depth": 1,
+            "transform": {
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
           },
-          {
-            "name": "3",
-            "path": [
-              [
-                -21.386,
-                -18.861
+          "programs": {
+            "minimap": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/minimap.umd.js",
+              "exposedApi": [
+                "open"
               ],
-              [
-                -34.592,
-                -19.231
+              "acl": [
+                "official"
               ]
-            ],
-            "spacing": 0.3
-          },
-          {
-            "name": "2",
-            "path": [
-              [
-                -20.424,
-                -5.968
+            },
+            "hunt-hide": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/hunt-hide.umd.js",
+              "exposedApi": [
+                "getBackpack",
+                "getPlaced",
+                "pickUp",
+                "placeItem"
               ],
-              [
-                -20.127,
-                -18.002
-              ]
-            ],
-            "spacing": 0.3
-          },
-          {
-            "name": "中间桥",
-            "path": [
-              [
-                -11.351,
-                -0.068
+              "acl": "*",
+              "config": {
+                "startPoint": [
+                  [
+                    -20.769,
+                    1.063,
+                    3.117
+                  ],
+                  [
+                    -31.64,
+                    1.028,
+                    -12.523
+                  ],
+                  [
+                    1.989,
+                    2.832,
+                    24.168
+                  ]
+                ],
+                "yOffset": 0.3,
+                "navMesh": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/0692772bc82ed695e236716c971dd3b2/ea602302_b14P6GFZJxP_B6QWgd8K-oYdZTg8IUIX.bin",
+                "reachableCheck": 1,
+                "range": 0.85,
+                "floatHeight": 0.7
+              }
+            },
+            "character": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/character.umd.js",
+              "exposedApi": [
+                "openCharacterPanel",
+                "closeCharacterPanel",
+                "isOpen"
               ],
-              [
-                -19.258,
-                -0.147
-              ]
-            ],
-            "spacing": 0.3
+              "acl": "*"
+            },
+            "coin": {
+              "trust": "thirdparty",
+              "mainJS": "/programs/coin.umd.js",
+              "exposedApi": [
+                "getCoinCount",
+                "getCoinPositions"
+              ],
+              "acl": "*",
+              "config": {
+                "imageUrl": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/ab120e6b361b3ca4ebcb33f525df9b22/05334fca_n3TupmERNXYaDApkc4vfH5sgkLB-ryut.png",
+                "modelUrl": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/ab120e6b361b3ca4ebcb33f525df9b22/05334fca_J6UkPmy-EEjAtp3nJaP3csCOhsBYCfrJ.glb",
+                "navMesh": "https://wfiles.gtimg.cn/wupload/data/my_buddy_test/0692772bc82ed695e236716c971dd3b2/ea602302_b14P6GFZJxP_B6QWgd8K-oYdZTg8IUIX.bin",
+                "height": 20,
+                "trails": [
+                  {
+                    "name": "左侧桥",
+                    "path": [
+                      [
+                        0.578,
+                        6.333
+                      ],
+                      [
+                        0.509,
+                        17.328
+                      ]
+                    ],
+                    "spacing": 0.3
+                  },
+                  {
+                    "name": "3",
+                    "path": [
+                      [
+                        -21.386,
+                        -18.861
+                      ],
+                      [
+                        -34.592,
+                        -19.231
+                      ]
+                    ],
+                    "spacing": 0.3
+                  },
+                  {
+                    "name": "2",
+                    "path": [
+                      [
+                        -20.424,
+                        -5.968
+                      ],
+                      [
+                        -20.127,
+                        -18.002
+                      ]
+                    ],
+                    "spacing": 0.3
+                  },
+                  {
+                    "name": "中间桥",
+                    "path": [
+                      [
+                        -11.351,
+                        -0.068
+                      ],
+                      [
+                        -19.258,
+                        -0.147
+                      ]
+                    ],
+                    "spacing": 0.3
+                  }
+                ],
+                "floatHeight": 0.8,
+                "transform": {
+                  "rotation": [
+                    0,
+                    -1.5707963267948966,
+                    0
+                  ]
+                }
+              }
+            }
           }
-        ],
-        "floatHeight": 0.8,
-        "transform": {
-          "rotation": [
-            0,
-            -1.5707963267948966,
-            0
-          ]
         }
-      }
+      ]
     }
   },
   "npcs": {

@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "name": "三丫坡 v3 第三方玩法集（crowd / wukong-tiger / majiang / tihu-bicycle）",
+  "note": "由 proj_sanyapo_v3 的 site meta 转换而来：mainJS 仍是第三方 CDN 的绝对地址，玩法 config（坐标等）原样保留。源内不写 trust —— 信任等级由引用方（site 方）在 programs.sources.<源 id>.trust 里统一决定，源内写的会被忽略。注意 crowd 与 SDK 内置注入的 crowd 同名：站点侧已用 exclude: [\"crowd\"] 排除，不再需要 ?nocrowd 开关。 必选参数：majiang / tihu-bicycle 的摆放位置由 site 数据的 play-area 要素补值（没写就弹窗让用户选），宿主按程序已有读法写 config.position = [x,y,z]（meta 坐标）+ config.rotation = [0,度,0]；程序源码不需改动。见 ADR-0006。",
+  "programs": {
+    "crowd": {
+      "mainJS": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/crowd-test/programs/crowd.umd.js",
+      "exposedApi": [
+        "getStats",
+        "countNear",
+        "findNearest"
+      ],
+      "config": {
+        "source": "spiderbench",
+        "count": 64,
+        "spiderbenchBase": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/crowd-test/assets/city/npc/",
+        "spiderbenchVariants": 8,
+        "spawn": {
+          "mode": "navmesh",
+          "minGap": 2.6,
+          "excludePlayerRadius": 9,
+          "fallbackRadius": 26,
+          "nearPlayerRadius": 30
+        },
+        "roam": {
+          "mode": "navmesh-target",
+          "idleRatio": 0.18,
+          "speedRange": [
+            0.8,
+            1.5
+          ],
+          "returnRadius": 32
+        },
+        "render": {
+          "maxAlive": 56,
+          "farDistance": 220,
+          "castShadow": false,
+          "debug": false,
+          "debugLayout": false
+        }
+      }
+    },
+    "wukong-tiger": {
+      "mainJS": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/wukong-tiger/programs/wukong-tiger.umd.js",
+      "exposedApi": [
+        "getState",
+        "startChallenge",
+        "exitChallenge"
+      ],
+      "config": {
+        "assetBaseUrl": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/wukong-tiger/wukong-tiger/assets/",
+        "arenaRadius": 18,
+        "collisionMargin": 15,
+        "bossSpawnDistance": 9,
+        "challengeKey": "KeyT",
+        "forceAware": true,
+        "render": {
+          "screenFx": true,
+          "afterGaussianRenderOrder": 10
+        },
+        "debug": false
+      }
+    },
+    "majiang": {
+      "mainJS": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/majiang/dist-cdn/majiang.umd.js",
+      "exposedApi": [
+        "getStatus",
+        "seat",
+        "leave"
+      ],
+      "config": {
+        "scale": 1,
+        "activateRadius": 2.2,
+        "baseScore": 100,
+        "fanCap": 4,
+        "aiThinkMs": 900,
+        "exchange": true,
+        "totalRounds": 8,
+        "initialCoins": 10000
+      },
+      "required": {
+        "position": {
+          "type": "play-area",
+          "label": "麻将桌",
+          "rotationKey": "rotation"
+        }
+      }
+    },
+    "tihu-bicycle": {
+      "mainJS": "https://mogs-1300354879.cos.ap-shanghai.myqcloud.com/mogs/nobody/gs-viewer/program_v2/tihu-bicycle/dist/tihu-bicycle.umd.js",
+      "exposedApi": [
+        "getState",
+        "getBikes",
+        "rideNearest",
+        "dismount"
+      ],
+      "config": {
+        "bikeCount": 5,
+        "bikeSpacing": 1.15,
+        "positionFrame": "meta",
+        "rotation": null,
+        "activateRadius": 2.5,
+        "bikeColors": [
+          "#00B96B",
+          "#F5C518",
+          "#2F7CF6"
+        ],
+        "ride": {
+          "cruiseSpeed": 6,
+          "sprintSpeed": 11,
+          "turnRate": 1.9,
+          "jumpSpeed": 4.8,
+          "gravity": 14,
+          "cameraDistance": 6,
+          "lookReturn": 0
+        },
+        "crash": {
+          "minSpeed": 2,
+          "sound": true
+        },
+        "debug": false
+      },
+      "required": {
+        "position": {
+          "type": "play-area",
+          "label": "自行车",
+          "rotationKey": "rotation"
+        }
+      }
+    }
+  }
+}

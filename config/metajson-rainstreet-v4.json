@@ -1,0 +1,856 @@
+{
+  "name": "Rain Street V4 · Baked lighting",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "npcs": {
+    "enabled": false,
+    "spawnPoints": []
+  },
+  "mesh": {
+    "url": "./rainstreet.ktx2.glb",
+    "transform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "transformMode": "baked",
+    "castShadow": true,
+    "receiveShadow": true,
+    "bakedLighting": {
+      "sidecarUrl": "../rainstreet-v4/scene.sidecar.json",
+      "lightmapFormat": "auto",
+      "reflections": "local",
+      "parallaxCorrection": true,
+      "intensity": 1
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "intensity": 0
+    },
+    "directional": [
+      {
+        "name": "V3 Dusk key",
+        "color": "#b9d2ff",
+        "intensity": 0.10000000149011612,
+        "transform": {
+          "position": [
+            0.0,
+            15.0,
+            -6.556708171956416e-07
+          ],
+          "rotation": [
+            -31.054284581235358,
+            -38.81552513347754,
+            -0.9551438626131546
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "camera": {
+            "left": -70,
+            "right": 70,
+            "top": 70,
+            "bottom": -70,
+            "near": 0.1,
+            "far": 250
+          }
+        }
+      }
+    ],
+    "points": [
+      {
+        "name": "V3 Lantern 01",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -9.544889450073242,
+            3.056260585784912,
+            73.89553833007812
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 02",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -9.544889450073242,
+            3.0562572479248047,
+            65.2686767578125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 03",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -9.544889450073242,
+            3.0562543869018555,
+            56.641807556152344
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 04",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -9.544889450073242,
+            3.056251287460327,
+            48.01495361328125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 05",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -10.68386459350586,
+            3.0562453269958496,
+            30.761226654052734
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 06",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -10.669679641723633,
+            3.0562424659729004,
+            22.13436508178711
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 07",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -9.847000122070312,
+            3.056239128112793,
+            13.507505416870117
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 08",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -7.880949974060059,
+            3.056236505508423,
+            4.880645751953125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 09",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            -4.4717302322387695,
+            3.0562334060668945,
+            -3.746216058731079
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 10",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            1.087130069732666,
+            3.0562305450439453,
+            -12.37307357788086
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 11",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            8.21958065032959,
+            3.056227445602417,
+            -20.99993896484375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 12",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.056260585784912,
+            73.89553833007812
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 13",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.0562572479248047,
+            65.2686767578125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 14",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.0562543869018555,
+            56.641807556152344
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 15",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.0562517642974854,
+            48.813690185546875
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 16",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.056248426437378,
+            39.388092041015625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 17",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.5766496658325195,
+            3.0562453269958496,
+            30.761226654052734
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 18",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            0.6978302001953125,
+            3.0562424659729004,
+            22.13436508178711
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 19",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            1.7253503799438477,
+            3.056239128112793,
+            13.507505416870117
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 20",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            4.080840110778809,
+            3.056236505508423,
+            4.880645751953125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 21",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            8.773909568786621,
+            3.0562334060668945,
+            -3.746216058731079
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      },
+      {
+        "name": "V3 Lantern 22",
+        "color": "#ffc98e",
+        "intensity": 8.355634512324505,
+        "transform": {
+          "position": [
+            15.77146053314209,
+            3.0562305450439453,
+            -12.37307357788086
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "distance": 22,
+        "decay": 2,
+        "castShadow": true,
+        "shadow": {
+          "mapSize": 512,
+          "bias": -5e-05,
+          "normalBias": 0.01,
+          "enabled": true
+        }
+      }
+    ],
+    "lightCulling": {
+      "enabled": true,
+      "maxActiveLights": 4,
+      "maxDistance": 22,
+      "updateInterval": 100,
+      "distanceSource": "camera",
+      "maxShadowLights": 2
+    },
+    "lightProbeVolume": {
+      "enabled": true,
+      "dataUrl": "../rainstreet-v4/probes/rainstreet.lpv",
+      "intensity": 1,
+      "runtime": {
+        "interpolation": "trilinear",
+        "targets": {
+          "character": true,
+          "scene": true
+        }
+      }
+    },
+    "hdri": {
+      "url": "../rainstreet-v4/reflections/environment.exr",
+      "intensity": 1,
+      "background": true,
+      "backgroundIntensity": 1,
+      "backgroundBlurriness": 0
+    },
+    "shadow": {
+      "enabled": true,
+      "type": "PCF",
+      "autoUpdate": true,
+      "defaultMapSize": 1024,
+      "objects": {
+        "defaultCast": true,
+        "defaultReceive": true
+      }
+    }
+  },
+  "renderer": {
+    "toneMapping": {
+      "type": "AgX",
+      "exposure": 1.624504792712471
+    }
+  },
+  "camera": [
+    {
+      "id": "rainstreet-v4",
+      "name": "Rain Street",
+      "landscape": {
+        "fov": 41.11209268470869,
+        "near": 0.1,
+        "far": 1500,
+        "cameraDistance": 6,
+        "springArmCollisionEnabled": false,
+        "lookAtOffsetY": 1.8
+      },
+      "portrait": {
+        "fov": 41.11209268470869,
+        "near": 0.1,
+        "far": 1500,
+        "cameraDistance": 6,
+        "springArmCollisionEnabled": false,
+        "lookAtOffsetY": 1.8
+      }
+    }
+  ],
+  "initial": {
+    "camera": "rainstreet-v4",
+    "player": {
+      "transform": {
+        "position": [
+          -1.2,
+          0.02,
+          28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hidden": false
+    },
+    "cameraYaw": 0
+  }
+}

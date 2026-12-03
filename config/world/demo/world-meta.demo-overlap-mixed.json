@@ -1,0 +1,243 @@
+{
+  "type": "world",
+  "name": "world-demo 重叠（强行覆盖 B + 叠加型 C/D + 先到者占座；叠加型与互斥型平级抢座，只有叠加vs叠加才并存）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "initial": {
+    "level": "A",
+    "player": {
+      "transform": {
+        "position": [
+          15,
+          1,
+          20
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 0.5
+    },
+    "directional": [
+      {
+        "name": "__sun_key",
+        "color": "#fff4e0",
+        "intensity": 2,
+        "direction": {
+          "x": -0.7,
+          "y": 1,
+          "z": 0.55
+        },
+        "distance": 60,
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -60,
+            "right": 60,
+            "top": 60,
+            "bottom": -60,
+            "near": 0.5,
+            "far": 200
+          },
+          "bias": -0.0005,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "name": "__sun_fill",
+        "color": "#cfd8ff",
+        "intensity": 0.5,
+        "direction": {
+          "x": 0.8,
+          "y": 0.6,
+          "z": -0.6
+        },
+        "distance": 45
+      }
+    ]
+  },
+  "level": {
+    "chunks": {
+      "loadConfig": {
+        "unloadDelay": 3000
+      },
+      "overlap": {
+        "policy": "lockUntilExit",
+        "overlapType": "exclusive",
+        "preemptDelayMs": 300
+      },
+      "modules": [
+        {
+          "id": "A",
+          "url": "./world-programs/level-a-programs.meta.json",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 34,
+            "transform": {
+              "position": [
+                20,
+                0,
+                20
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "url": "./world-programs/level-b-programs.meta.json",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 34,
+            "transform": {
+              "position": [
+                50,
+                0,
+                20
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "overlapType": "exclusiveOverride"
+        },
+        {
+          "id": "C",
+          "url": "./world-programs/level-c-programs.meta.json",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 34,
+            "transform": {
+              "position": [
+                20,
+                0,
+                50
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "overlapType": "additive"
+        },
+        {
+          "id": "D",
+          "url": "./world-programs/level-d-programs.meta.json",
+          "levelTransform": {
+            "position": [
+              -20,
+              0,
+              -20
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 30,
+            "height": 40,
+            "depth": 30,
+            "transform": {
+              "position": [
+                -7,
+                0,
+                40
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "overlapType": "additive"
+        }
+      ]
+    }
+  }
+}

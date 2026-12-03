@@ -1,0 +1,65 @@
+{
+  "name": "world-demo 分块关卡 A（纯碰撞 + 寻路 + 常驻玩法 mini-map）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [20, 1, 20],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    "camera": {
+      "position": [0, 0, 0],
+      "lookUp": [0, -1, 0],
+      "lookAt": [0, 0, -1]
+    }
+  },
+  "programs": {
+    "chunks": {
+      "baseUrl": "/programs/",
+      "modules": [
+        {
+          "id": "__global__",
+          "global": true,
+          "shape": {
+            "type": "box",
+            "width": 1,
+            "height": 1,
+            "depth": 1,
+            "transform": {
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          },
+          "programs": {
+            "minimap": {
+              "trust": "thirdparty",
+              "mainJS": "minimap.umd.js",
+              "exposedApi": ["setMarkers", "addMarker"],
+              "acl": ["official"]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "navMesh": {
+    "chunks": {
+      "chunkedUrl": "../navmesh-manifest-chunked.json"
+    }
+  }
+}

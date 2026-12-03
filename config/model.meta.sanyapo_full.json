@@ -41,13 +41,23 @@
   },
   "collision": {
     "chunks": {
-      "chunkedUrl": "/config/chunked-collision-manifest-sanyapo.json"
+      "chunkedUrl": "/config/chunk-module/chunked-collision-manifest-sanyapo.json"
+    }
+  },
+  "navMesh": {
+    "_comment": "导航网格（寻路用）。与 collision/lighting/npcs 对齐为 chunk 化写法：顶层只声明 chunks.chunkedUrl 指向分块清单，块划分与资源明细下沉到清单。清单级 offset / searchBox 已挪进清单本体（v2.2.0：地图文件自己的补偿量属于那份地图，跟着清单走），顶层再写会被 schema 明确拒绝。agent 仍是运行时辅助参数（半径 0.6m 身高 2.0m）。坐标系与碰撞分块一致：实测出生点所在碰撞块中心处地图地面 Y=36.08，配置出生点 Y=36.0，故 offset 为零。⚠️ 旧写法（顶层 url / npc / offset / searchBox）已被 schema 拒绝。",
+    "chunks": {
+      "chunkedUrl": "/config/chunk-module/chunked-navmesh-manifest-sanyapo.json"
+    },
+    "agent": {
+      "radius": 0.6,
+      "height": 2.0
     }
   },
   "lighting": {
     "_comment": "多模块合并验证（本文件 = chunked_collision_sanyapo + sanyapo_npc_regions + sanyapo_s5_light_chunk 三合一，三份的出生点/世界坐标系/GS 基座完全一致）。light 走 chunks 分块：光照由 manifest 的 global_base 块提供（ambient/sky/hdri/directional/shadow/lightCulling 全在块内），按 light-module「字段存在性 = register 信号」语义，此处不再重复声明顶层 ambient/directional，否则会与 manifest 块的光照来源重叠。timeOfDay 为全局单例时钟，autoPlay=false 固定光照便于观察；需路灯点亮时在 Debug Panel 把 TOD 调到 18 点后。",
     "chunks": {
-      "chunkedUrl": "./chunked-light-manifest-sanyapo-s5.json"
+      "chunkedUrl": "./chunk-module/chunked-light-manifest-sanyapo-s5.json"
     },
     "timeOfDay": {
       "initialTime": "14:00",
@@ -58,7 +68,7 @@
   "npcs": {
     "enabled": true,
     "chunks": {
-      "chunkedUrl": "./npc-manifest-sanyapo.json"
+      "chunkedUrl": "./chunk-module/npc-manifest-sanyapo.json"
     }
   },
   "initial": {

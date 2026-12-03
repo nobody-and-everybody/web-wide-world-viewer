@@ -1,0 +1,34 @@
+{
+  "name": "NPC 演示关卡（内联 NPC 分块：一个区域覆盖整关卡）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "npcs": {
+    "enabled": true,
+    "chunks": {
+      "baseUrl": "./",
+      "modules": [
+        {
+          "id": "region_whole",
+          "shape": {
+            "type": "box",
+            "width": 40,
+            "height": 40,
+            "depth": 40,
+            "transform": {
+              "position": [20, 0, 20],
+              "rotation": [0, 0, 0],
+              "scale": [1, 1, 1]
+            }
+          },
+          "configFile": "npc-region-demo.json"
+        }
+      ]
+    }
+  }
+}

@@ -70,7 +70,7 @@
   "npcs": {
     "enabled": true,
     "chunks": {
-      "chunkedUrl": "./npc-manifest-sanyapo.json"
+      "chunkedUrl": "./chunk-module/npc-manifest-sanyapo.json"
     }
   },
   "lighting1": {

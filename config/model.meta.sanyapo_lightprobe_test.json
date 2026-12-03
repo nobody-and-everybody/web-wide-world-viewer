@@ -1,0 +1,124 @@
+{
+  "name": "三丫坡-分块光照探针烘焙验证",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "gaussianSplatting": {
+    "gaussianComponentType": "spark2.0",
+    "chunks": {
+      "chunkedUrl": "/config/region-replace-mixed/region-replace-config.sanyapo.json"
+    },
+    "gaussianSplats3DOption": {
+      "sharedMemoryForWorkers": false,
+      "sphericalHarmonicsDegree": 0,
+      "ignoreDevicePixelRatio": true,
+      "enableSIMDInSort": true,
+      "integerBasedSort": true,
+      "splatSortDistanceMapPrecision": 32,
+      "halfPrecisionCovariancesOnGPU": false,
+      "dynamicScene": false,
+      "renderMode": 0,
+      "antialiased": false
+    },
+    "sparkOption": {
+      "paged": true,
+      "lod": 0,
+      "enableLod": true,
+      "maxSh": 3,
+      "maxPagedSplats": 2000000,
+      "lodSplatCount": 700000,
+      "lodScale": 1,
+      "coneFov0": 120,
+      "coneFov": 180,
+      "coneFoveate": 0.7,
+      "behindFoveate": 0.5
+    },
+    "transform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        180
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "/config/chunk-module/chunked-collision-manifest-sanyapo.json"
+    }
+  },
+  "lighting": {
+    "chunks": {
+      "chunkedUrl": "./chunk-module/chunked-light-manifest-lightprobe-test.json"
+    },
+    "lightProbeVolume": {
+      "enabled": true,
+      "intensity": 1,
+      "grid": {
+        "xzSpacing": 12,
+        "yLayers": 2,
+        "ySpacing": 4,
+        "yRange": [
+          35,
+          39
+        ]
+      },
+      "runtime": {
+        "interpolation": "trilinear",
+        "smoothing": 0.15
+      }
+    },
+    "timeOfDay": {
+      "initialTime": "14:00",
+      "autoPlay": false,
+      "applyThrottleHour": 0.25
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [
+          -2138.2667026233,
+          36,
+          -965.5560800559
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  }
+}

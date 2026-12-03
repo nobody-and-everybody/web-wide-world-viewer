@@ -1,0 +1,78 @@
+{
+  "models": [
+    {
+      "id": "soldier_demo",
+      "name": "守卫·演示",
+      "describe": "大世界演示用 NPC（站在原地的对话 NPC）",
+      "modelFilePath": "/models/character/model/Soldier.glb",
+      "targetHeight": 1.7
+    },
+    {
+      "id": "villager_demo",
+      "name": "村民·演示",
+      "describe": "大世界演示用 NPC（按巡逻点走动）",
+      "modelFilePath": "/models/character/model/Peasant Girl.glb",
+      "targetHeight": 1.6
+    }
+  ],
+  "list": [
+    {
+      "id": "guard_stand",
+      "modelId": "soldier_demo",
+      "transform": {
+        "position": [14, 1, 20],
+        "rotation": [0, 180, 0],
+        "scale": [1, 1, 1]
+      },
+      "movementPattern": "idle",
+      "interaction": {
+        "type": "guide",
+        "distance": 2.5,
+        "autoTrigger": false,
+        "hintText": "对话",
+        "dialogues": [
+          {
+            "id": "greeting",
+            "text": "你好，旅行者。这里是演示关卡，两边的关卡各有一份 NPC，名字不会撞。",
+            "responses": [
+              {
+                "id": "ask_level",
+                "text": "这是哪个关卡？"
+              },
+              {
+                "id": "goodbye",
+                "text": "明白了，谢谢。"
+              }
+            ]
+          },
+          {
+            "id": "ask_level",
+            "text": "你脚下这块是关卡 A。往东走四十米就是关卡 B，那边也有同样的两个 NPC。",
+            "responses": [
+              {
+                "id": "goodbye",
+                "text": "我去看看。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "villager_patrol",
+      "modelId": "villager_demo",
+      "transform": {
+        "position": [26, 1, 20],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      },
+      "movementPattern": "patrol",
+      "patrolPoints": [
+        [24, 1, 20],
+        [32, 1, 20],
+        [32, 1, 32],
+        [24, 1, 32]
+      ]
+    }
+  ]
+}

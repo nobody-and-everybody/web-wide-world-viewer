@@ -1,0 +1,267 @@
+{
+  "type": "world",
+  "name": "world-demo 地形演示（A 内联+常驻块 / B 外链清单 / C·D 老式整块，四块地形两两相接）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "initial": {
+    "level": "A",
+    "player": {
+      "transform": {
+        "position": [
+          -200,
+          5,
+          -9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 0.5
+    },
+    "directional": [
+      {
+        "name": "__sun_key",
+        "color": "#fff4e0",
+        "intensity": 2,
+        "direction": {
+          "x": -0.7,
+          "y": 1,
+          "z": 0.55
+        },
+        "distance": 200,
+        "shadow": {
+          "enabled": true,
+          "mapSize": 2048,
+          "camera": {
+            "left": -120,
+            "right": 120,
+            "top": 120,
+            "bottom": -120,
+            "near": 0.5,
+            "far": 400
+          },
+          "bias": -0.0005,
+          "normalBias": 0.02
+        }
+      }
+    ]
+  },
+  "level": {
+    "chunks": {
+      "loadConfig": {
+        "unloadDelay": 3000
+      },
+      "overlap": {
+        "policy": "preemptOnEnter",
+        "overlapType": "exclusive",
+        "preemptDelayMs": 300
+      },
+      "modules": [
+        {
+          "id": "A",
+          "url": "./world-terrain/level-a-inline.meta.json",
+          "levelTransform": {
+            "position": [
+              0,
+              -20,
+              0
+            ]
+          },
+          "overlapType": "additive",
+          "shape": {
+            "type": "box",
+            "width": 214.2,
+            "height": 60,
+            "depth": 242.1,
+            "transform": {
+              "position": [
+                -306.1,
+                10,
+                -5.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "B",
+          "url": "./world-terrain/level-b-manifest.meta.json",
+          "levelTransform": {
+            "position": [
+              0,
+              -20,
+              0
+            ]
+          },
+          "overlapType": "additive",
+          "shape": {
+            "type": "box",
+            "width": 214.2,
+            "height": 60,
+            "depth": 242.1,
+            "transform": {
+              "position": [
+                -94.9,
+                10,
+                -5.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "url": "./world-terrain/level-c-legacy.meta.json",
+          "levelTransform": {
+            "position": [
+              0,
+              -20,
+              0
+            ]
+          },
+          "overlapType": "additive",
+          "shape": {
+            "type": "box",
+            "width": 214.2,
+            "height": 60,
+            "depth": 242,
+            "transform": {
+              "position": [
+                116.3,
+                10,
+                -6
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "D",
+          "url": "./world-terrain/level-d-legacy.meta.json",
+          "levelTransform": {
+            "position": [
+              0,
+              -20,
+              0
+            ]
+          },
+          "overlapType": "additive",
+          "shape": {
+            "type": "box",
+            "width": 130,
+            "height": 60,
+            "depth": 60,
+            "transform": {
+              "position": [
+                116.3,
+                10,
+                82.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "E",
+          "url": "./world-terrain/level-e-global.meta.json",
+          "levelTransform": {
+            "position": [
+              0,
+              -20,
+              0
+            ]
+          },
+          "shape": {
+            "type": "box",
+            "width": 75,
+            "height": 30,
+            "depth": 84,
+            "transform": {
+              "position": [
+                0,
+                0,
+                -400
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3630 @@
+{
+  "_comment": "由 scripts/split-navmesh-tiled.mjs 生成：整图按 25m 格子一次性烘焙（cell=0.25m，border=3 体素），每格单独导出。格子网格与 chunked-collision-manifest-sanyapo.json 的块网格重合，相邻格子边界严丝合缝；格子之间在 Detour 里是互相连接的（同一次烘焙产出），但每块被单独 import 成独立 navmesh 时该连接不生效，跨块寻路仍由运行时负责。清单级 offset / searchBox 于 v2.2.0 从场景 meta 的 navMesh 顶层迁来：offset 是地图文件相对场景原始坐标的补偿量（实测为零），searchBox 是找最近可走地面的搜索半盒；块级可各自覆盖。",
+  "baseUrl": "/navmesh-sanyapo/",
+  "offset": [0, 0, 0],
+  "searchBox": [2, 4, 2],
+  "loadConfig": {
+    "keepFootChunk": true,
+    "unloadDelay": 500
+  },
+  "modules": [
+    {
+      "id": "grid_165_92_point_cloud_translated",
+      "url": "grid_165_92_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1194.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_91_point_cloud_translated",
+      "url": "grid_160_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_91_point_cloud_translated",
+      "url": "grid_161_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_91_point_cloud_translated",
+      "url": "grid_162_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_91_point_cloud_translated",
+      "url": "grid_163_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_91_point_cloud_translated",
+      "url": "grid_164_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_91_point_cloud_translated",
+      "url": "grid_165_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_91_point_cloud_translated",
+      "url": "grid_166_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_91_point_cloud_translated",
+      "url": "grid_167_91_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1169.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_90_point_cloud_translated",
+      "url": "grid_159_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_90_point_cloud_translated",
+      "url": "grid_160_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_90_point_cloud_translated",
+      "url": "grid_161_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_90_point_cloud_translated",
+      "url": "grid_162_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_90_point_cloud_translated",
+      "url": "grid_163_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_90_point_cloud_translated",
+      "url": "grid_164_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_90_point_cloud_translated",
+      "url": "grid_165_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_90_point_cloud_translated",
+      "url": "grid_166_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_90_point_cloud_translated",
+      "url": "grid_167_90_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1144.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_89_point_cloud_translated",
+      "url": "grid_159_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_89_point_cloud_translated",
+      "url": "grid_160_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_89_point_cloud_translated",
+      "url": "grid_161_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_89_point_cloud_translated",
+      "url": "grid_162_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_89_point_cloud_translated",
+      "url": "grid_163_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_89_point_cloud_translated",
+      "url": "grid_164_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_89_point_cloud_translated",
+      "url": "grid_165_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_89_point_cloud_translated",
+      "url": "grid_166_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_89_point_cloud_translated",
+      "url": "grid_167_89_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1119.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_88_point_cloud_translated",
+      "url": "grid_157_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_88_point_cloud_translated",
+      "url": "grid_158_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_88_point_cloud_translated",
+      "url": "grid_159_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_88_point_cloud_translated",
+      "url": "grid_161_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_88_point_cloud_translated",
+      "url": "grid_163_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_88_point_cloud_translated",
+      "url": "grid_164_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_88_point_cloud_translated",
+      "url": "grid_165_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_88_point_cloud_translated",
+      "url": "grid_166_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_88_point_cloud_translated",
+      "url": "grid_167_88_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1094.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_87_point_cloud_translated",
+      "url": "grid_157_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_87_point_cloud_translated",
+      "url": "grid_158_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_87_point_cloud_translated",
+      "url": "grid_159_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_87_point_cloud_translated",
+      "url": "grid_161_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_87_point_cloud_translated",
+      "url": "grid_163_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_87_point_cloud_translated",
+      "url": "grid_164_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_87_point_cloud_translated",
+      "url": "grid_165_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_87_point_cloud_translated",
+      "url": "grid_166_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_87_point_cloud_translated",
+      "url": "grid_167_87_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1069.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_156_86_point_cloud_translated",
+      "url": "grid_156_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2317.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_86_point_cloud_translated",
+      "url": "grid_157_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_86_point_cloud_translated",
+      "url": "grid_158_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_86_point_cloud_translated",
+      "url": "grid_159_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_86_point_cloud_translated",
+      "url": "grid_160_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_86_point_cloud_translated",
+      "url": "grid_161_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_86_point_cloud_translated",
+      "url": "grid_163_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_86_point_cloud_translated",
+      "url": "grid_165_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_86_point_cloud_translated",
+      "url": "grid_166_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_86_point_cloud_translated",
+      "url": "grid_167_86_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1044.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_85_point_cloud_translated",
+      "url": "grid_155_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_156_85_point_cloud_translated",
+      "url": "grid_156_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2317.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_85_point_cloud_translated",
+      "url": "grid_157_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_85_point_cloud_translated",
+      "url": "grid_158_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_85_point_cloud_translated",
+      "url": "grid_159_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_85_point_cloud_translated",
+      "url": "grid_160_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_85_point_cloud_translated",
+      "url": "grid_161_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_85_point_cloud_translated",
+      "url": "grid_163_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_85_point_cloud_translated",
+      "url": "grid_165_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_85_point_cloud_translated",
+      "url": "grid_166_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_85_point_cloud_translated",
+      "url": "grid_167_85_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -1019.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_84_point_cloud_translated",
+      "url": "grid_155_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_156_84_point_cloud_translated",
+      "url": "grid_156_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2317.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_84_point_cloud_translated",
+      "url": "grid_159_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_84_point_cloud_translated",
+      "url": "grid_160_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_84_point_cloud_translated",
+      "url": "grid_161_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_84_point_cloud_translated",
+      "url": "grid_163_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_84_point_cloud_translated",
+      "url": "grid_164_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_84_point_cloud_translated",
+      "url": "grid_165_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_84_point_cloud_translated",
+      "url": "grid_166_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_167_84_point_cloud_translated",
+      "url": "grid_167_84_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2042.7086312672,
+            0,
+            -994.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_154_83_point_cloud_translated",
+      "url": "grid_154_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2367.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_83_point_cloud_translated",
+      "url": "grid_155_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_83_point_cloud_translated",
+      "url": "grid_159_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_83_point_cloud_translated",
+      "url": "grid_160_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_83_point_cloud_translated",
+      "url": "grid_161_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_83_point_cloud_translated",
+      "url": "grid_162_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_83_point_cloud_translated",
+      "url": "grid_163_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_83_point_cloud_translated",
+      "url": "grid_164_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_83_point_cloud_translated",
+      "url": "grid_165_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_83_point_cloud_translated",
+      "url": "grid_166_83_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -969.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_154_82_point_cloud_translated",
+      "url": "grid_154_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2367.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_82_point_cloud_translated",
+      "url": "grid_155_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_156_82_point_cloud_translated",
+      "url": "grid_156_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2317.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_82_point_cloud_translated",
+      "url": "grid_157_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_82_point_cloud_translated",
+      "url": "grid_160_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_82_point_cloud_translated",
+      "url": "grid_161_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_82_point_cloud_translated",
+      "url": "grid_162_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_82_point_cloud_translated",
+      "url": "grid_163_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_82_point_cloud_translated",
+      "url": "grid_164_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_82_point_cloud_translated",
+      "url": "grid_165_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_82_point_cloud_translated",
+      "url": "grid_166_82_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -944.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_154_81_point_cloud_translated",
+      "url": "grid_154_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2367.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_156_81_point_cloud_translated",
+      "url": "grid_156_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2317.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_81_point_cloud_translated",
+      "url": "grid_157_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_81_point_cloud_translated",
+      "url": "grid_158_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_81_point_cloud_translated",
+      "url": "grid_159_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_81_point_cloud_translated",
+      "url": "grid_160_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_81_point_cloud_translated",
+      "url": "grid_161_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_81_point_cloud_translated",
+      "url": "grid_162_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_81_point_cloud_translated",
+      "url": "grid_163_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_81_point_cloud_translated",
+      "url": "grid_164_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_81_point_cloud_translated",
+      "url": "grid_165_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_166_81_point_cloud_translated",
+      "url": "grid_166_81_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2067.7086312672,
+            0,
+            -919.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_154_80_point_cloud_translated",
+      "url": "grid_154_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2367.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_80_point_cloud_translated",
+      "url": "grid_155_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_80_point_cloud_translated",
+      "url": "grid_157_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_80_point_cloud_translated",
+      "url": "grid_158_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_80_point_cloud_translated",
+      "url": "grid_159_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_80_point_cloud_translated",
+      "url": "grid_160_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_80_point_cloud_translated",
+      "url": "grid_161_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_80_point_cloud_translated",
+      "url": "grid_162_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_80_point_cloud_translated",
+      "url": "grid_163_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_80_point_cloud_translated",
+      "url": "grid_164_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_165_80_point_cloud_translated",
+      "url": "grid_165_80_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2092.7086312672,
+            0,
+            -894.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_154_79_point_cloud_translated",
+      "url": "grid_154_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2367.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_155_79_point_cloud_translated",
+      "url": "grid_155_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2342.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_79_point_cloud_translated",
+      "url": "grid_157_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_158_79_point_cloud_translated",
+      "url": "grid_158_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2267.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_79_point_cloud_translated",
+      "url": "grid_159_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_79_point_cloud_translated",
+      "url": "grid_160_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_161_79_point_cloud_translated",
+      "url": "grid_161_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2192.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_162_79_point_cloud_translated",
+      "url": "grid_162_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2167.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_163_79_point_cloud_translated",
+      "url": "grid_163_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2142.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_164_79_point_cloud_translated",
+      "url": "grid_164_79_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2117.7086312672,
+            0,
+            -869.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_157_78_point_cloud_translated",
+      "url": "grid_157_78_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2292.7086312672,
+            0,
+            -844.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_78_point_cloud_translated",
+      "url": "grid_159_78_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -844.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_160_78_point_cloud_translated",
+      "url": "grid_160_78_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2217.7086312672,
+            0,
+            -844.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "grid_159_77_point_cloud_translated",
+      "url": "grid_159_77_point_cloud_translated.bin",
+      "shape": {
+        "type": "box",
+        "width": 25,
+        "height": 200,
+        "depth": 25,
+        "transform": {
+          "position": [
+            -2242.7086312672,
+            0,
+            -819.832711954
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "name": "world-terrain A：内联 3×3 流式清单（9 块，与 B 同数据、不同来源写法）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "lighting": {
+    "ambient": {
+      "color": "#ffffff",
+      "intensity": 1
+    }
+  },
+  "initial": {
+    "player": {
+      "transform": {
+        "position": [
+          -309,
+          20,
+          -5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "camera": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "lookUp": [
+        0,
+        -1,
+        0
+      ],
+      "lookAt": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "terrain": {
+    "chunks": {
+      "baseUrl": "/config/slums/terrain-chunks-3x3/",
+      "resolution": {
+        "totalVertices": [
+          238,
+          269
+        ],
+        "componentVertices": [
+          72,
+          81
+        ],
+        "componentSections": [
+          1,
+          1
+        ]
+      },
+      "modules": [
+        {
+          "id": "0_0",
+          "url": "tile_0_0.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -71.5,
+                1,
+                -80.65
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "1_0",
+          "url": "tile_1_0.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -0.1,
+                1,
+                -80.65
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "2_0",
+          "url": "tile_2_0.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                71.3,
+                1,
+                -80.65
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "0_1",
+          "url": "tile_0_1.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -71.5,
+                1,
+                0.05
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "1_1",
+          "url": "tile_1_1.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -0.1,
+                1,
+                0.05
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "2_1",
+          "url": "tile_2_1.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                71.3,
+                1,
+                0.05
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "0_2",
+          "url": "tile_0_2.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -71.5,
+                1,
+                80.75
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "1_2",
+          "url": "tile_1_2.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                -0.1,
+                1,
+                80.75
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        },
+        {
+          "id": "2_2",
+          "url": "tile_2_2.r16",
+          "shape": {
+            "type": "box",
+            "width": 71.4,
+            "height": 512,
+            "depth": 80.7,
+            "transform": {
+              "position": [
+                71.3,
+                1,
+                80.75
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                30,
+                30,
+                100
+              ]
+            }
+          }
+        }
+      ],
+      "loadConfig": {
+        "keepFootChunk": true,
+        "unloadDelay": 500
+      }
+    }
+  }
+}

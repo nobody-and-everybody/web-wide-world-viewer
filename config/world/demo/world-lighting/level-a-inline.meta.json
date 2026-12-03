@@ -1,0 +1,166 @@
+{
+  "name": "光照演示关卡 A（内联分块：常驻块 + 北 / 南两个普通块）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "lighting": {
+    "chunks": {
+      "loadConfig": {},
+      "modules": [
+        {
+          "id": "__global__",
+          "global": true,
+          "shape": {
+            "type": "box",
+            "width": 1,
+            "height": 1,
+            "depth": 1,
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "ambient": {
+            "color": "#a8c0ff",
+            "intensity": 0.7
+          },
+          "sky": {
+            "turbidity": 6,
+            "rayleigh": 1.5,
+            "mieCoefficient": 0.005,
+            "mieDirectionalG": 0.7,
+            "elevation": 30,
+            "azimuth": 140,
+            "cloudCoverage": 0.35,
+            "sunIntensity": 1.6,
+            "showSunDisc": true,
+            "sunLightVisible": true,
+            "skyVisible": true
+          }
+        },
+        {
+          "id": "north",
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 17,
+            "transform": {
+              "position": [
+                20,
+                0,
+                11.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "ambient": {
+            "color": "#ffe9b0",
+            "intensity": 1.1
+          },
+          "sky": {
+            "turbidity": 2,
+            "rayleigh": 1,
+            "elevation": 65,
+            "azimuth": 60,
+            "cloudCoverage": 0.1,
+            "sunIntensity": 2.2,
+            "sunColor": "#fff0c0"
+          },
+          "points": [
+            {
+              "name": "lamp_mid",
+              "color": "#ffd28a",
+              "intensity": 12,
+              "position": {
+                "x": 20,
+                "y": 3,
+                "z": 11.5
+              },
+              "distance": 18
+            }
+          ]
+        },
+        {
+          "id": "south",
+          "shape": {
+            "type": "box",
+            "width": 34,
+            "height": 40,
+            "depth": 17,
+            "transform": {
+              "position": [
+                20,
+                0,
+                28.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "ambient": {
+            "color": "#9fe8ff",
+            "intensity": 0.9
+          },
+          "sky": {
+            "turbidity": 12,
+            "rayleigh": 4,
+            "elevation": 8,
+            "azimuth": 250,
+            "cloudCoverage": 0.8,
+            "sunIntensity": 0.6,
+            "sunColor": "#bfe6ff"
+          },
+          "points": [
+            {
+              "name": "lamp_south",
+              "color": "#7fd0ff",
+              "intensity": 10,
+              "position": {
+                "x": 20,
+                "y": 3,
+                "z": 28.5
+              },
+              "distance": 16
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

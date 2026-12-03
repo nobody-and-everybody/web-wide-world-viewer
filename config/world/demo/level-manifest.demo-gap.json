@@ -1,0 +1,143 @@
+{
+  "loadConfig": {
+    "unloadDelay": 3000
+  },
+  "modules": [
+    {
+      "id": "A",
+      "url": "./level-chunked.meta.json",
+      "levelTransform": {
+        "position": [
+          -20,
+          0,
+          -20
+        ]
+      },
+      "shape": {
+        "type": "box",
+        "width": 40,
+        "height": 40,
+        "depth": 40,
+        "transform": {
+          "position": [
+            20,
+            0,
+            20
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "B",
+      "url": "./level-chunked.meta.json",
+      "levelTransform": {
+        "position": [
+          -20,
+          0,
+          -20
+        ]
+      },
+      "shape": {
+        "type": "box",
+        "width": 40,
+        "height": 40,
+        "depth": 40,
+        "transform": {
+          "position": [
+            60,
+            0,
+            20
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "C",
+      "url": "./level-single.meta.json",
+      "levelTransform": {
+        "position": [
+          -20,
+          0,
+          -20
+        ]
+      },
+      "shape": {
+        "type": "box",
+        "width": 40,
+        "height": 40,
+        "depth": 40,
+        "transform": {
+          "position": [
+            20,
+            0,
+            60
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "D",
+      "url": "./level-single.meta.json",
+      "levelTransform": {
+        "position": [
+          -20,
+          0,
+          -20
+        ]
+      },
+      "shape": {
+        "type": "box",
+        "width": 40,
+        "height": 40,
+        "depth": 40,
+        "transform": {
+          "position": [
+            80,
+            0,
+            60
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

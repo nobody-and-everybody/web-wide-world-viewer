@@ -1,0 +1,114 @@
+{
+  "baseUrl": "./world-demo/",
+  "loadConfig": {},
+  "modules": [
+    {
+      "id": "0_0",
+      "url": "chunked-0_0.glb",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 40,
+        "depth": 20,
+        "transform": {
+          "position": [
+            10,
+            0,
+            10
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "0_1",
+      "url": "chunked-0_1.glb",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 40,
+        "depth": 20,
+        "transform": {
+          "position": [
+            10,
+            0,
+            30
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "1_0",
+      "url": "chunked-1_0.glb",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 40,
+        "depth": 20,
+        "transform": {
+          "position": [
+            30,
+            0,
+            10
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "1_1",
+      "url": "chunked-1_1.glb",
+      "shape": {
+        "type": "box",
+        "width": 20,
+        "height": 40,
+        "depth": 20,
+        "transform": {
+          "position": [
+            30,
+            0,
+            30
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

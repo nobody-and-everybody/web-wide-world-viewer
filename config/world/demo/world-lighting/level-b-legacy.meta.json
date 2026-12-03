@@ -1,0 +1,54 @@
+{
+  "name": "光照演示关卡 B（整块写法：环境光 + 点光 + 一盏写了 position 的方向光）",
+  "rendererScale": 1,
+  "debugger": true,
+  "meterScale": 1,
+  "collision": {
+    "chunks": {
+      "chunkedUrl": "../collision-manifest-chunked.json"
+    }
+  },
+  "lighting": {
+    "ambient": {
+      "color": "#ffd6ea",
+      "intensity": 0.85
+    },
+    "points": [
+      {
+        "name": "lamp_mid",
+        "color": "#ff9bd0",
+        "intensity": 14,
+        "position": {
+          "x": 50,
+          "y": 3,
+          "z": 20
+        },
+        "distance": 20
+      },
+      {
+        "name": "lamp_b2",
+        "color": "#c8b0ff",
+        "intensity": 9,
+        "position": {
+          "x": 62,
+          "y": 4,
+          "z": 20
+        },
+        "distance": 16
+      }
+    ],
+    "directional": [
+      {
+        "name": "fill_lamp",
+        "color": "#ffd0ff",
+        "intensity": 0.9,
+        "position": {
+          "x": 50,
+          "y": 20,
+          "z": 20
+        },
+        "distance": 40
+      }
+    ]
+  }
+}
