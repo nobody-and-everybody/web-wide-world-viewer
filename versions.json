@@ -1,7 +1,25 @@
 {
-  "latest": "630",
-  "updatedAt": "2026-12-03T11:48:29.127Z",
+  "latest": "631",
+  "updatedAt": "2026-12-04T09:52:20.731Z",
   "versions": [
+    {
+      "buildNum": "631",
+      "tag": "v1.0.92",
+      "sdkVersion": "1.0.137",
+      "publishedAt": "2026-12-04T09:52:20.731Z",
+      "commitHash": "5bb7a6f0",
+      "commitMessage": "Merge branch 'feat/chunk-editor-consistency' into 'master' (merge request !114)",
+      "pipelineId": "b-1398f434695140aebd61c313d0b83cc2",
+      "publisher": "dannycheung",
+      "releasePath": "releases/631",
+      "resources": {
+        "index": "index-BJwnJgv0.js",
+        "vue-vendor": "vue-vendor-DsJjTqGI.js",
+        "scene-api": "scene-api-CmVQmJfx.js",
+        "three-vendor": "three-vendor-MYBq4meu.js",
+        "index-css": "index-Bc-0q6zk.css"
+      }
+    },
     {
       "buildNum": "630",
       "tag": "v1.0.92",
