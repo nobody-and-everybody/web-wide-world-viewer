@@ -37,12 +37,11 @@ jobs:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
-          echo "bucket=$COS_BUCKET region=$COS_REGION"
           echo "secret_id_length=${#COS_SID}"
           echo "secret_key_length=${#COS_SKEY}"
           coscli ls cos://$COS_BUCKET/ \
             -e cos.$COS_REGION.myqcloud.com \
-            -i "$COS_SID" -k "$COS_SKEY" || echo "list_failed_exit_code=$?"
+            -i "$COS_SID" -k "$COS_SKEY"
 
       - name: Sync files to COS
         env:
