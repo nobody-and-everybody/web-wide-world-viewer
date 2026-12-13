@@ -42,19 +42,16 @@ jobs:
             -r "$COS_REGION" \
             -i "${{ secrets.COS_SECRET_ID }}" \
             -k "${{ secrets.COS_SECRET_KEY }}"
-
+          
       - name: Sync files to COS
         run: |
           set -euo pipefail
           coscli sync ./ cos://$COS_BUCKET/ -r \
-            --threads 10 \
+            --routines 10 \
             --exclude "\.git/.*" \
             --exclude "\.github/.*" \
             --exclude "node_modules/.*" \
             --exclude "server/.*"
-          # 仓库约 1.4 GB，若想进一步提速可再加：
-          #   --exclude "blender/.*" \
-          #   --exclude "releases/.*"
 
       - name: Verify
         run: |
