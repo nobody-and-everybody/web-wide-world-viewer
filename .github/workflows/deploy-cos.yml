@@ -62,12 +62,19 @@ jobs:
       # 日志目录必须放在 checkout 之外：coscli 会拒绝 failOutputPath 为 ./ 的子目录。
       # 注意：sync 会先 HEAD 桶，这对密钥必须含 bucket 级 HeadBucket 权限；
       # 若日后换成只有 QcloudCOSDataFullControl 的密钥，需补授权或退回 cp -r。
+      # --delete 让 COS 与仓库保持镜像（删掉仓库里已删除的文件）；--exclude 命中的对象不会被删。
+      # --force 用于跳过交互确认，CI 非交互环境必须带。
       - name: Upload site files to COS
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
+          # --delete 是破坏性操作：checkout 不完整时立刻失败，避免误删桶内对象
+          FILE_COUNT=$(git ls-files | wc -l)
+          echo "tracked files in checkout: $FILE_COUNT"
+          test "$FILE_COUNT" -gt 6000 || { echo "::error::checkout 不完整，拒绝执行 --delete"; exit 1; }
           coscli sync ./ "cos://${COS_BUCKET}/" -r --routines 10 \
+            --delete --force \
             -e "cos.${COS_REGION}.myqcloud.com" \
             -i "$COS_SID" -k "$COS_SKEY" \
             --init-skip \
