@@ -93,9 +93,10 @@ jobs:
 
       # COS 更新不等于 CDN 立即更新：首页等少数固定 URL 会被节点缓存，需主动刷新。
       # 该步骤复用同一对密钥调用 CDN PurgeUrlsCache；若密钥没有 cdn:PurgeUrlsCache
-      # 权限，只告警不阻断部署（此时首页会在缓存 TTL 到期后自动更新）。
-      # 开启方式：在 CAM 给 cos-deploy 关联含 cdn:PurgeUrlsCache 的策略，
-      # 或在 CDN 控制台把 / 与 /versions.json 的缓存规则调短。
+      # 权限或该域名未授权，只告警不阻断部署（此时首页靠缓存 TTL 自然更新）。
+      # 权限来源：CAM 子用户 workbuddy-uploader（UIN 100055914453）关联自定义策略
+      # workbuddy-cdn-purge —— 操作级 PurgeUrlsCache/DescribePurgeTasks(resource *)，
+      # 加域名级 qcs::cdn::uin/100006182604:domain/preview.web-wide-world.online。
       - name: Refresh CDN cache
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
@@ -147,7 +148,7 @@ jobs:
               err = result.get("Response", {}).get("Error")
               if err:
                   print(f"::warning::CDN 刷新被拒绝: {err.get('Code')}；"
-                        f"若为权限问题请给 cos-deploy 补 cdn:PurgeUrlsCache，首页将在缓存 TTL 到期后自动更新")
+                        f"若为权限问题请检查 workbuddy-uploader 的 workbuddy-cdn-purge 策略，首页将在缓存 TTL 到期后自动更新")
               else:
                   print("CDN purge submitted, TaskId:",
                         result.get("Response", {}).get("TaskId"))
