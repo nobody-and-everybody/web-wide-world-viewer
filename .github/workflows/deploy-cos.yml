@@ -30,7 +30,8 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        # 固定到 commit SHA，避免浮动 tag 被移动（对应 v4.4.0）
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 1
 
@@ -38,10 +39,10 @@ jobs:
         run: |
           URL="https://github.com/tencentyun/coscli/releases/download/${COSCLI_VERSION}/coscli-${COSCLI_VERSION}-linux-amd64"
           curl -fsSL "$URL" -o /usr/local/bin/coscli
-          curl -fsSL "https://github.com/tencentyun/coscli/releases/download/${COSCLI_VERSION}/sha256sum.log" -o /tmp/coscli-sha256.log
-          EXPECT=$(grep "coscli-${COSCLI_VERSION}-linux-amd64" /tmp/coscli-sha256.log | awk '{print $1}')
+          # 期望哈希硬编码：不取同一 Release 里的 sha256sum.log，同源校验挡不住上游篡改
+          EXPECT="a07de5ba2800147a700ed29036b0c76a4229088cee68e1682d0eae19b638a915"
           ACTUAL=$(sha256sum /usr/local/bin/coscli | awk '{print $1}')
-          test -n "$EXPECT" && test "$EXPECT" = "$ACTUAL" || { echo "::error::coscli checksum mismatch"; exit 1; }
+          test "$EXPECT" = "$ACTUAL" || { echo "::error::coscli checksum mismatch"; exit 1; }
           chmod +x /usr/local/bin/coscli
           coscli --version
 
