@@ -57,15 +57,17 @@ jobs:
           fi
           echo "secret_id_length=${#COS_SID} secret_key_length=${#COS_SKEY}"
 
+      # 增量同步：GitHub 托管 runner 到 ap-guangzhou 的跨境实测约 0.3 MB/s，
+      # 每次 cp -r 全量 8.26 GB 必然撞 180 分钟超时；sync 按 CRC64 比对后跳过未变对象。
       # 日志目录必须放在 checkout 之外：coscli 会拒绝 failOutputPath 为 ./ 的子目录。
-      # 不能用 coscli sync / ls / rm：它们会先 HEAD 桶，而 QcloudCOSDataFullControl
-      # 只授权对象级操作、不含 bucket 级 HeadBucket，必然 403。cp -r 不做 HEAD 预检。
+      # 注意：sync 会先 HEAD 桶，这对密钥必须含 bucket 级 HeadBucket 权限；
+      # 若日后换成只有 QcloudCOSDataFullControl 的密钥，需补授权或退回 cp -r。
       - name: Upload site files to COS
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
-          coscli cp ./ "cos://${COS_BUCKET}/" -r --routines 10 \
+          coscli sync ./ "cos://${COS_BUCKET}/" -r --routines 10 \
             -e "cos.${COS_REGION}.myqcloud.com" \
             -i "$COS_SID" -k "$COS_SKEY" \
             --init-skip \
