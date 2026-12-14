@@ -9,10 +9,19 @@ on:
 permissions:
   contents: read
 
+# 避免两次 push 并发部署时互相覆盖文件
+concurrency:
+  group: deploy-cos
+  cancel-in-progress: false
+
 env:
   COS_BUCKET: preview-1256963079
   COS_REGION: ap-guangzhou
   COSCLI_VERSION: v1.0.9
+  CDN_DOMAIN: preview.web-wide-world.online
+  # coscli 的 --exclude 是单值参数，多个目录必须合并成一条正则。
+  # 只排除仓库元数据与 Blender 源工程；releases/ 是站点入口构建产物，必须上传。
+  EXCLUDE_PATTERN: '(^|/)(\.git|\.github|blender)(/|$)'
 
 jobs:
   sync:
@@ -29,34 +38,112 @@ jobs:
         run: |
           URL="https://github.com/tencentyun/coscli/releases/download/${COSCLI_VERSION}/coscli-${COSCLI_VERSION}-linux-amd64"
           curl -fsSL "$URL" -o /usr/local/bin/coscli
+          curl -fsSL "https://github.com/tencentyun/coscli/releases/download/${COSCLI_VERSION}/sha256sum.log" -o /tmp/coscli-sha256.log
+          EXPECT=$(grep "coscli-${COSCLI_VERSION}-linux-amd64" /tmp/coscli-sha256.log | awk '{print $1}')
+          ACTUAL=$(sha256sum /usr/local/bin/coscli | awk '{print $1}')
+          test -n "$EXPECT" && test "$EXPECT" = "$ACTUAL" || { echo "::error::coscli checksum mismatch"; exit 1; }
           chmod +x /usr/local/bin/coscli
           coscli --version
 
-      - name: Diagnose credentials
+      # 只检查 secrets 是否存在并打印长度，绝不打印内容
+      - name: Check credentials
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
-          echo "secret_id_length=${#COS_SID}"
-          echo "secret_key_length=${#COS_SKEY}"
-          coscli ls cos://$COS_BUCKET/ \
-            -e cos.$COS_REGION.myqcloud.com \
-            -i "$COS_SID" -k "$COS_SKEY"
+          if [ -z "$COS_SID" ] || [ -z "$COS_SKEY" ]; then
+            echo "::error::请在仓库 Settings -> Secrets and variables -> Actions 配置 COS_SECRET_ID / COS_SECRET_KEY"
+            exit 1
+          fi
+          echo "secret_id_length=${#COS_SID} secret_key_length=${#COS_SKEY}"
 
-      - name: Sync files to COS
+      # 不能用 coscli sync / ls / rm：它们会先 HEAD 桶，而 QcloudCOSDataFullControl
+      # 只授权对象级操作、不含 bucket 级 HeadBucket，必然 403。cp -r 不做 HEAD 预检。
+      - name: Upload site files to COS
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
-          coscli sync ./ cos://$COS_BUCKET/ -r --routines 10 \
-            -e cos.$COS_REGION.myqcloud.com \
-            -i "$COS_SID" -k "$COS_SKEY"
+          coscli cp ./ "cos://${COS_BUCKET}/" -r --routines 10 \
+            -e "cos.${COS_REGION}.myqcloud.com" \
+            -i "$COS_SID" -k "$COS_SKEY" \
+            --init-skip \
+            --exclude "$EXCLUDE_PATTERN" \
+            --process-log-path ./coscli_output \
+            --fail-output-path ./coscli_output
 
-      - name: Verify
+      # 桶为公有读，直接校验源站首页，避免 coscli ls 的 HEAD 403
+      - name: Verify index.html on COS
+        run: |
+          LEN=$(curl -fsSI "https://${COS_BUCKET}.cos.${COS_REGION}.myqcloud.com/index.html" \
+                | tr -d '\r' | grep -i '^content-length:' | awk '{print $2}')
+          echo "index.html on COS: ${LEN:-unknown} bytes"
+          test -n "$LEN" && [ "$LEN" -gt 1000 ] || { echo "::error::index.html 仍是占位页或校验失败"; exit 1; }
+
+      # COS 更新不等于 CDN 立即更新：首页等少数固定 URL 会被节点缓存，需主动刷新。
+      # 该步骤复用同一对密钥调用 CDN PurgeUrlsCache；若密钥没有 cdn:PurgeUrlsCache
+      # 权限，只告警不阻断部署（此时首页会在缓存 TTL 到期后自动更新）。
+      # 开启方式：在 CAM 给 cos-deploy 关联含 cdn:PurgeUrlsCache 的策略，
+      # 或在 CDN 控制台把 / 与 /versions.json 的缓存规则调短。
+      - name: Refresh CDN cache
         env:
           COS_SID: ${{ secrets.COS_SECRET_ID }}
           COS_SKEY: ${{ secrets.COS_SECRET_KEY }}
         run: |
-          coscli ls cos://$COS_BUCKET/index.html \
-            -e cos.$COS_REGION.myqcloud.com \
-            -i "$COS_SID" -k "$COS_SKEY"
+          python3 - <<'PY'
+          import os, json, time, hashlib, hmac, urllib.request, urllib.error
+          from datetime import datetime, timezone
+
+          sid, sk = os.environ["COS_SID"], os.environ["COS_SKEY"]
+          domain = os.environ["CDN_DOMAIN"]
+          host = "cdn.tencentcloudapi.com"
+          service, version, action = "cdn", "2018-06-06", "PurgeUrlsCache"
+          urls = [f"https://{domain}/", f"https://{domain}/versions.json", f"https://{domain}/sitemap.xml"]
+          body = json.dumps({"Urls": urls}, separators=(",", ":"))
+          ts = int(time.time())
+          date = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+
+          canonical_headers = "content-type:application/json; charset=utf-8\nhost:" + host + "\n"
+          signed_headers = "content-type;host"
+          canonical_request = "\n".join([
+              "POST", "/", "", canonical_headers, signed_headers,
+              hashlib.sha256(body.encode()).hexdigest(),
+          ])
+          scope = f"{date}/{service}/tc3_request"
+          string_to_sign = "\n".join([
+              "TC3-HMAC-SHA256", str(ts), scope,
+              hashlib.sha256(canonical_request.encode()).hexdigest(),
+          ])
+          def sign(key, msg):
+              return hmac.new(key, msg.encode(), hashlib.sha256).digest()
+          k_date = sign(("TC3" + sk).encode(), date)
+          k_service = sign(k_date, service)
+          k_signing = sign(k_service, "tc3_request")
+          signature = hmac.new(k_signing, string_to_sign.encode(), hashlib.sha256).hexdigest()
+          authorization = (f"TC3-HMAC-SHA256 Credential={sid}/{scope}, "
+                           f"SignedHeaders={signed_headers}, Signature={signature}")
+
+          req = urllib.request.Request(
+              "https://" + host + "/", data=body.encode(), method="POST",
+              headers={"Authorization": authorization,
+                       "Content-Type": "application/json; charset=utf-8",
+                       "Host": host, "X-TC-Action": action,
+                       "X-TC-Timestamp": str(ts), "X-TC-Version": version},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  result = json.loads(r.read().decode("utf-8", "replace"))
+              err = result.get("Response", {}).get("Error")
+              if err:
+                  print(f"::warning::CDN 刷新被拒绝: {err.get('Code')}；"
+                        f"若为权限问题请给 cos-deploy 补 cdn:PurgeUrlsCache，首页将在缓存 TTL 到期后自动更新")
+              else:
+                  print("CDN purge submitted, TaskId:",
+                        result.get("Response", {}).get("TaskId"))
+          except urllib.error.HTTPError as e:
+              msg = e.read().decode("utf-8", "replace").replace(sid, "<ID>").replace(sk, "<KEY>")
+              print(f"::warning::CDN 刷新未成功（HTTP {e.code}），若为权限问题请给 cos-deploy 补 cdn:PurgeUrlsCache；"
+                    f"首页将在缓存 TTL 到期后自动更新。响应: {msg[:300]}")
+          except Exception as e:
+              print(f"::warning::CDN 刷新跳过: {type(e).__name__}")
+          PY
