@@ -57,6 +57,7 @@ jobs:
           fi
           echo "secret_id_length=${#COS_SID} secret_key_length=${#COS_SKEY}"
 
+      # 日志目录必须放在 checkout 之外：coscli 会拒绝 failOutputPath 为 ./ 的子目录。
       # 不能用 coscli sync / ls / rm：它们会先 HEAD 桶，而 QcloudCOSDataFullControl
       # 只授权对象级操作、不含 bucket 级 HeadBucket，必然 403。cp -r 不做 HEAD 预检。
       - name: Upload site files to COS
@@ -69,8 +70,8 @@ jobs:
             -i "$COS_SID" -k "$COS_SKEY" \
             --init-skip \
             --exclude "$EXCLUDE_PATTERN" \
-            --process-log-path ./coscli_output \
-            --fail-output-path ./coscli_output
+            --process-log-path "$RUNNER_TEMP/coscli_output" \
+            --fail-output-path "$RUNNER_TEMP/coscli_output"
 
       # 桶为公有读，直接校验源站首页，避免 coscli ls 的 HEAD 403
       - name: Verify index.html on COS
