@@ -73,8 +73,9 @@ jobs:
           FILE_COUNT=$(git ls-files | wc -l)
           echo "tracked files in checkout: $FILE_COUNT"
           test "$FILE_COUNT" -gt 6000 || { echo "::error::checkout 不完整，拒绝执行 --delete"; exit 1; }
+          # --disable-log：coscli 默认会把 coscli.log 写进 cwd，会被当成源文件传到桶里
           coscli sync ./ "cos://${COS_BUCKET}/" -r --routines 10 \
-            --delete --force \
+            --delete --force --disable-log \
             -e "cos.${COS_REGION}.myqcloud.com" \
             -i "$COS_SID" -k "$COS_SKEY" \
             --init-skip \
